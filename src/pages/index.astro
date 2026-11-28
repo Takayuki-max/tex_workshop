@@ -1,11 +1,43 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="ホーム | TeX 講習会">
+	<main>
+		<h1>TeX 講習会</h1>
+		<p>TeX 講習会の教材・資料を公開しています。</p>
+
+		<h2>講習会について</h2>
+		<p>
+			このサイトでは、TeXの基本的な使い方から、
+			数式や文書の作成方法をまとめています。<br>
+			東大生協のTeX講習会と合わせてご参照ください。
+		</p>
+
+		<h2>教材</h2>
+		<ul>
+			<li>第一章：TeXの基礎</li>
+			<li>第二章：documentclassについて</li>
+			<li>第三章：usepackageについて</li>
+		</ul>
+	</main>
 </Layout>
+
+<style>
+	main {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 3rem 2rem;
+	}
+
+	h1 {
+		font-size: 2.5rem;
+	}
+
+	h2{
+		font-size: 2rem;
+	}
+</style>
