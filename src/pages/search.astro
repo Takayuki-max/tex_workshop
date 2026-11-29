@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="サイト内検索">
+    <main>
+        <h1>サイト内検索</h1>
+        
+        <pagefind-config
+            base-url="/tex_workshop/"
+            bundle-path="/tex_workshop/pagefind/"
+        ></pagefind-config>
+
+        <pagefind-input></pagefind-input>
+        <pagefind-results></pagefind-results>
+    </main>
+
+    <link
+        rel="stylesheet"
+        href="/tex_workshop/pagefind/pagefind-component-ui.css"
+    />
+
+    <script
+        is:inline
+        type="module"
+        src="/tex_workshop/pagefind/pagefind-component-ui.js"
+    ></script>
+
+    <script is:inline type="module">
+        await customElements.whenDefined('pagefind-input');
+        
+        const params = new URLSearchParams(window.location.search);
+        const query = params.get('q');
+
+        if (query) {
+            const manager = window.PagefindComponents.getInstanceManager();
+            const instance = manager.getInstance('default');
+
+            instance.triggerSearch(query);
+        }
+    </script>
+</Layout>

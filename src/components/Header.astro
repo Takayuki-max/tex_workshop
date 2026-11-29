@@ -7,6 +7,16 @@
          <a href="/lessons/">教材</a>
          <a href="/about/">このページについて</a>
         </nav>
+
+        <form action="/search/" method="get" class="search-form">
+            <input
+                type="search"
+                name="q"
+                placeholder="サイト内検索..."
+                aria-label="検索キーワード"
+            />
+            <button type="submit">検索</button>
+        </form>
     </div>
 </header>
 
@@ -30,6 +40,30 @@
         font-size: 1.4rem;
         font-weight: bold;
         text-decoration: none;
+    }
+
+    .search-form {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .search-form input {
+        width: 220px;
+        padding: 0.65rem 0.8rem;
+        font-size: 1rem;
+        border: 1px solid #800080;
+        border-radius: 6px;
+    }
+
+    .search-form button {
+        padding: 0.65rem 1rem;
+        font-size: 1rem;
+        background: #800080;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
     }
 
     nav {
