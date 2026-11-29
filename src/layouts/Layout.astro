@@ -2,11 +2,9 @@
 import Header from './../components/Header.astro';
 import Footer from './../components/Footer.astro';
 
-interface Props {
-	title?: string;
-}
-
-const { title = 'TeX 講習会' } = Astro.props;
+const { frontmatter } = Astro.props;
+const title = frontmatter?.title ?? 'TeX 講習会';
+const description = frontmatter?.description ?? 'TeX講習会の資料ページです。';
 ---
 
 <!doctype html>
@@ -15,17 +13,29 @@ const { title = 'TeX 講習会' } = Astro.props;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="TeX講習会の資料のページです。" />
+		<meta name="description" content={description} />
 		<title>{title}</title>
 	</head>
 	<body>
 		<Header />
-		<slot />
+		<main>
+			<h1 class="page-title">{frontmatter?.title ?? 'TeX 講習会'}</h1>
+			<p class="page-description">{frontmatter?.description ?? 'TeX講習会の資料ページです。'}</p>
+			<slot />
+		</main>
 		<Footer />
 	</body>
 </html>
 
 <style>
+	.page-title{
+		text-align: center;
+		margin:2rem 0;
+	}
+	.page-description{
+		text-align: center;
+		margin:2rem 0;
+	}
 	html,
 	body {
 		margin: 0;
