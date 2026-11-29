@@ -1,6 +1,7 @@
 ---
 import Header from './../components/Header.astro';
 import Footer from './../components/Footer.astro';
+import 'katex/dist/katex.min.css';
 
 const { frontmatter } = Astro.props;
 const title = frontmatter?.title ?? 'TeX 講習会';
@@ -16,6 +17,19 @@ const description = frontmatter?.description ?? 'TeX講習会の資料ページ�
 		<meta name="description" content={description} />
 		<title>{title}</title>
 	</head>
+	<script>
+		import renderMathInElement from 'katex/contrib/auto-render';
+
+		renderMathInElement(document.body, {
+			delimiters:[
+				{ left: '$$', right: '$$', display: true },
+				{ left: '$', right: '$', display: false },
+				{ left: '\\[', right: '\\]', display: true },
+				{ left: '\\(', right: '\\)', display: false }
+		],
+		throwOnError: false
+		});
+	</script>
 	<body>
 		<Header />
 		<main>
@@ -28,6 +42,18 @@ const description = frontmatter?.description ?? 'TeX講習会の資料ページ�
 </html>
 
 <style>
+	:global(.center) {
+		text-align: center;
+	}
+	
+	:global(.right) {
+		text-align: right;
+	}
+
+	:global(.left) {
+		text-align: left;
+	}
+
 	.page-title{
 		text-align: center;
 		margin:2rem 0;
@@ -35,6 +61,11 @@ const description = frontmatter?.description ?? 'TeX講習会の資料ページ�
 	.page-description{
 		text-align: center;
 		margin:2rem 0;
+	}
+	main {
+		max-width: 1000px;
+		margin: 0 auto;
+		padding: 0 24px;
 	}
 	html,
 	body {
