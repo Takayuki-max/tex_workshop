@@ -7,26 +7,26 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="ホーム | TeX 講習会">
 	<main>
-		<h1>TeX 講習会</h1>
-		<p>TeX 講習会の教材・資料を公開しています。</p>
-
-		<h2>講習会について</h2>
+		<h1>このサイトについて</h1>
 		<p>
 			このサイトでは、TeXの基本的な使い方から、
 			数式や文書の作成方法をまとめています。<br>
-			東大生協のTeX講習会と合わせてご参照ください。
+			閲覧したいページのリンクを下からクリックしてください。<br>
+			検索もできます。ヘッダーから検索してください。<br>
+			東大生協のTeX講習会と合わせてご参照ください。<br>
+			<a href={`${import.meta.env.BASE_URL}/update data/`}>更新情報</a>
 		</p>
 
-		<h2>講習会で扱う内容</h2>
+		<h1>講習会で扱う内容</h1>
 		<ul>
-			<li>第零章：TeXについての簡単な紹介</li>
+			<li><a href={`${import.meta.env.BASE_URL}/lessons/introduce_tex/`}>第零章：TeXについての簡単な紹介</a></li>
 			<li>第一章：overleafについて</li>
 			<li>第二章：documentclassについて</li>
 			<li>第三章：usepackageについて</li>
 			<li>第四章：表紙の作成について</li>
 			<li>第五章：数式の作成について</li>
 		</ul>
-		<h2>教材</h2>
+		<h1>教材</h1>
 		<ul>
 			<li>第一章：TeXの基礎</li>
 			<li>第二章：documentclassについて</li>
