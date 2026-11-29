@@ -1,14 +1,14 @@
-<header>
+<header style="border: 5px solid red;">
     <div class="container">
-        <a href="/" class="logo">TeX 講習会</a>
+        <a href={import.meta.env.BASE_URL} class="logo">TeX 講習会</a>
 
         <nav>
-         <a href="/">ホーム</a>
-         <a href="/lessons/">教材</a>
-         <a href="/about/">このページについて</a>
+         <a href={import.meta.env.BASE_URL}>ホーム</a>
+         <a href={`${import.meta.env.BASE_URL}lessons/`}>教材</a>
+         <a href={`${import.meta.env.BASE_URL}about/`}>このページについて</a>
         </nav>
 
-        <form action="/search/" method="get" class="search-form">
+        <form action={`${import.meta.env.BASE_URL}search/`} method="get" class="search-form">
             <input
                 type="search"
                 name="q"
