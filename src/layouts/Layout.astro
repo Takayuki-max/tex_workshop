@@ -6,6 +6,8 @@ import 'katex/dist/katex.min.css';
 const { frontmatter } = Astro.props;
 const title = frontmatter?.title ?? 'TeX 講習会';
 const description = frontmatter?.description ?? 'TeX講習会の資料ページです。';
+const prev = frontmatter?.prev;
+const next = frontmatter?.next;
 ---
 
 <!doctype html>
@@ -35,7 +37,25 @@ const description = frontmatter?.description ?? 'TeX講習会の資料ページ�
 		<main>
 			<h1 class="page-title">{frontmatter?.title ?? 'TeX 講習会'}</h1>
 			<p class="page-description">{frontmatter?.description ?? 'TeX講習会の資料ページです。'}</p>
+
 			<slot />
+
+			<nav class="page-navigation">
+				<div class="left">
+				{prev && (
+					<a href={`${import.meta.env.BASE_URL}${prev.url}`}>
+						← {prev.title}
+					</a>
+				)}
+				</div>
+				<div class="right">
+				{next && (
+					<a href={`${import.meta.env.BASE_URL}${next.url}`}>
+						{next.title} →
+					</a>
+				)}
+				</div>
+			</nav>
 		</main>
 		<Footer />
 	</body>
@@ -54,6 +74,10 @@ const description = frontmatter?.description ?? 'TeX講習会の資料ページ�
 		text-align: left;
 	}
 
+	:global(pre code){
+		font-size: 1.1rem;
+	}
+
 	.page-title{
 		text-align: center;
 		margin:2rem 0;
@@ -61,6 +85,16 @@ const description = frontmatter?.description ?? 'TeX講習会の資料ページ�
 	.page-description{
 		text-align: center;
 		margin:2rem 0;
+	}
+	.page-navigation{
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin: 3rem 0;
+		padding: 1rem 0;
+		border-top: 1px solid #ccc;
 	}
 	main {
 		max-width: 1000px;
