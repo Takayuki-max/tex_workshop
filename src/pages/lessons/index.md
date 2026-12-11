@@ -11,5 +11,6 @@ description: "TeX講習会で扱う内容です。以下のリンクから閲覧
 <a href=./documentclass/>第二章：documentclassについて</a><br>
 <a href=./usepackage/>第三章：usepackageについて</a><br>
 <a href=./about_cover/>第四章：表紙の作成について</a><br>
-<a href=./formula/>第五章：数式の作成について</a><br>
+<a href=./main/>第五章：本文の作成について</a><br>
+<a href=./formula/>第六章：数式の作成について</a><br>
 </div>
