@@ -83,6 +83,19 @@ const next = frontmatter?.next;
 		font-family: Menlo, Monaco, monospace;
 	}
 
+	:global(.center-table){
+		margin-left:auto;
+		margin-right:auto;
+		border-collapse: collapse;
+	}
+
+	:global(.center-table th),
+	:global(.center-table td) {
+		border: 1px solid #888;
+		padding: 8px 16px;
+		text-align: center;
+	}
+
 	.page-title{
 		text-align: center;
 		margin:2rem 0;
