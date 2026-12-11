@@ -5,7 +5,7 @@ description: "TeX講習会で扱う内容です。以下のリンクから閲覧
 ---
 
 <div class="center">
-<a href="/tex_workshop/public/TeX_lesson.pdf" target="_blank">講習会で作成する資料</a><br>
+<a href="/tex_workshop/TeX_lesson.pdf" target="_blank">講習会で作成する資料</a><br>
 <a href=./introduce_tex/>第零章：TeXについての簡単な紹介</a><br>
 <a href=./overleaf/>第一章：overleafについて</a><br>
 <a href=./documentclass/>第二章：documentclassについて</a><br>
