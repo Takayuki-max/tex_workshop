@@ -51,3 +51,45 @@ TeXでは改行は`\\`で行います。
 
 これでこの行の文頭は字下げされます。
 ```
+
+# 表の作成
+TeXで表を作成する際には以下のようなコードで作成します。
+
+```tex
+\begin{table}
+\begin{center}
+\caption{}
+\begin{tabular}{|l|l|l|}
+    \ & りんごの数 & みかんの数
+    1人目 & 5 & 7\\
+    2人目 & 11 & 13\\
+    3人目 & 15 & 17\\
+\end{tabular}
+\end{center}
+\end{table}
+```
+
+これの出力は以下のようになります。
+
+<table class="center-table">
+    <tr>
+        <td>&nbsp;</td>
+        <td>りんごの数</td>
+        <td>みかんの数</td>
+    </tr>
+    <tr>
+        <td>1人目</td>
+        <td>5</td>
+        <td>7</td>
+    </tr>
+    <tr>
+        <td>2人目</td>
+        <td>11</td>
+        <td>13</td>
+    </tr>
+    <tr>
+        <td>3人目</td>
+        <td>15</td>
+        <td>17</td>
+    </tr>
+</table>
