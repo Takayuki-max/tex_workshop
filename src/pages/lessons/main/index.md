@@ -59,11 +59,11 @@ TeXで表を作成する際には以下のようなコードで作成します�
 \begin{table}
 \begin{center}
 \caption{}
-\begin{tabular}{|l|l|l|}
-    \ & りんごの数 & みかんの数
-    1人目 & 5 & 7\\
-    2人目 & 11 & 13\\
-    3人目 & 15 & 17\\
+\begin{tabular}{|l|l|l|} \hline
+    \ & りんごの数 & みかんの数\\ \hline
+    1人目 & 5 & 7\\ \hline
+    2人目 & 11 & 13\\ \hline
+    3人目 & 15 & 17\\ \hline
 \end{tabular}
 \end{center}
 \end{table}
